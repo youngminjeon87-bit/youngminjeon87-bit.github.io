@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Youngmin in Europe</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #f5f5f5;
+      --card-bg: #ffffff;
+      --accent: #222;
+      --accent-light: #777;
+      --border: #e0e0e0;
+      --radius-lg: 18px;
+      --radius-sm: 10px;
+      --shadow-soft: 0 10px 25px rgba(0,0,0,0.08);
+      --max-width: 1100px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: #222;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(245,245,245,0.9);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    nav li a {
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav li a:hover {
+      background: #000;
+      color: #fff;
+    }
+
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 24px 18px 60px;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 2fr 1.5fr;
+      gap: 28px;
+      margin-top: 24px;
+      margin-bottom: 40px;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .hero-text p {
+      color: var(--accent-light);
+      font-size: 15px;
+    }
+
+    .hero-tags {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .hero-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .hero-photo {
+      background: url("images/profile.jpg") center/cover no-repeat;
+      min-height: 220px;
+      border-radius: 24px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-photo::after {
+      content: "프랑크푸르트 • 비엔나 • 여행기록";
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.65);
+      color: #fff;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 48px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--accent-light);
+    }
+
+    /* About */
+    .about-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 20px 20px 18px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 18px;
+    }
+
+    .about-meta {
+      font-size: 12px;
+      color: var(--accent-light);
+      margin-top: 10px;
+    }
+
+    .about-meta span {
+      display: inline-block;
+      margin-right: 10px;
+    }
+
+    .about-list {
+      list-style: none;
+      font-size: 13px;
+      padding-left: 0;
+    }
+
+    .about-list li::before {
+      content: "• ";
+      color: var(--accent-light);
+    }
+
+    /* Blog cards */
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .post-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .post-thumb {
+      aspect-ratio: 16/10;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .post-body {
+      padding: 14px 14px 12px;
+      font-size: 13px;
+    }
+
+    .post-title {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .post-meta {
+      font-size: 11px;
+      color: var(--accent-light);
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .gallery-item {
+      aspect-ratio: 3/4;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Contact */
+    .contact-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .contact-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .contact-label {
+      width: 70px;
+      color: var(--accent-light);
+      font-size: 12px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 0 26px;
+      font-size: 11px;
+      color: var(--accent-light);
+      text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .about-card {
+        grid-template-columns: 1fr;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .hero-text h1 {
+        font-size: 26px;
+      }
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      main {
+        padding-inline: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <div class="logo">YOUNGMIN IN EUROPE</div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <h1>프랑크푸르트에서 기록하는 유럽 일상</h1>
+        <p>
+          한국에서 독일까지, 물류센터에서의 하루와 주말의 도시 산책, 그리고 유럽 곳곳을 여행하며 느낀 것들을
+          천천히 기록합니다.
+        </p>
+        <div class="hero-tags">
+          <span class="hero-tag">#독일생활</span>
+          <span class="hero-tag">#유럽여행</span>
+          <span class="hero-tag">#일상記</span>
+          <span class="hero-tag">#필름감성</span>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <!-- images/profile.jpg 로 사진 넣으면 됨 -->
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="section-header">
+        <div class="section-title">About</div>
+        <div class="section-sub">who is youngmin?</div>
+      </div>
+      <div class="about-card">
+        <div>
+          <p>
+            안녕하세요, 영민입니다. 한국에서 태어나 지금은 독일 프랑크푸르트 근처에서 물류센터에서 일하고 있고,
+            시간이 날 때마다 유럽 도시들을 조금씩 여행하고 있어요.
+          </p>
+          <br />
+          <p>
+            이 블로그에는<br />
+            그냥 ‘잘 나와 보이는’ 사진이 아니라, 제가 실제로 보고 느낀 유럽의 공기, 거리, 사람들, 그리고
+            이곳에서 고민했던 생각들을 같이 기록해 두려고 합니다.
+          </p>
+          <div class="about-meta">
+            <span>Based in: Rhein-Main, Germany</span>
+            <span>Languages: 🇰🇷 🇩🇪 🇬🇧 (studying)</span>
+          </div>
+        </div>
+        <div>
+          <ul class="about-list">
+            <li>평일에는 물류센터에서 팔레트와 씨름하고</li>
+            <li>주말에는 도시 골목, 카페, 강가를 많이 걷습니다.</li>
+            <li>사람 사는 모습이 보이는 풍경 사진을 좋아합니다.</li>
+            <li>언젠가는 조금 더 자유로운 일을 하며 여행하고 싶은 꿈이 있습니다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog / Latest posts -->
+    <section id="blog">
+      <div class="section-header">
+        <div class="section-title">Latest posts</div>
+        <div class="section-sub">최근에 기록한 이야기들</div>
+      </div>
+      <div class="grid grid-3">
+        <article class="post-card">
+          <div class="post-thumb" style="background-image:url('images/post-frankfurt-sunset.jpg');"></div>
+          <div class="post-body">
+            <div class="post-title">라인강 저녁 산책, 퇴근 후 작은 보상</div>
+            <p>
+              하루 종일 창고 안에 있다가, 저녁에 나와서 해가 지는 강을 보는 건 생각보다 큰 위로가 된다.
+              프랑크푸르트에서 보낸 어느 평일 저녁.
+            </p>
+            <div class="post-meta">
+              <span>2025-12-04</span>
+              <span>Frankfurt</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <div class="post-thumb" style="background-image:url('images/post-vienna.jpg');"></div>
+          <div class="post-body">
+            <div class="post-title">비엔나 음악회가 끝난 뒤, 늦은 밤 트램</div>
+            <p>
+              여행의 하이라이트는 공연이 아니라, 공연이 끝나고 돌아오는 길의 공기일 때가 있다. 비엔나에서
+              보냈던 하루의 끝.
+            </p>
+            <div class="post-meta">
+              <span>2025-08-23</span>
+              <span>Vienna</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <div class="post-thumb" style="background-image:url('images/post-cafe.jpg');"></div>
+          <div class="post-body">
+            <div class="post-title">조용한 일요일, 동네 카페 한 구석</div>
+            <p>
+              아무 계획 없는 날, 노트북도 두고 그냥 노트만 들고 나와서 앉아 있었던 카페. 이민 생활 중 생긴
+              작은 루틴들에 대하여.
+            </p>
+            <div class="post-meta">
+              <span>2025-10-12</span>
+              <span>Rhein-Main</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery">
+      <div class="section-header">
+        <div class="section-title">Gallery</div>
+        <div class="section-sub">사진으로 남겨두고 싶은 장면들</div>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item" style="background-image:url('images/gallery-01.jpg');"></div>
+        <div class="gallery-item" style="background-image:url('images/gallery-02.jpg');"></div>
+        <div class="gallery-item" style="background-image:url('images/gallery-03.jpg');"></div>
+        <div class="gallery-item" style="background-image:url('images/gallery-04.jpg');"></div>
+        <div class="gallery-item" style="background-image:url('images/gallery-05.jpg');"></div>
+        <div class="gallery-item" style="background-image:url('images/gallery-06.jpg');"></div>
+        <div class="gallery-item" style="background-image:url('images/gallery-07.jpg');"></div>
+        <div class="gallery-item" style="background-image:url('images/gallery-08.jpg');"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-header">
+        <div class="section-title">Contact & Links</div>
+        <div class="section-sub">where to find me</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-row">
+          <div class="contact-label">Email</div>
+          <div>youngmin@example.com</div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-label">Instagram</div>
+          <div>@youngmin_in_europe</div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-label">Note</div>
+          <div>
+            가끔씩, 생각이 정리될 때마다 글을 올립니다. 너무 자주 업데이트되진 않지만, 그만큼 천천히
+            적어보려고 해요.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Youngmin in Europe · All rights reserved.
+  </footer>
+
+  <script>
+    // 현재 연도 자동 표시
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
